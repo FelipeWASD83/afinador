@@ -52,7 +52,11 @@ Pesquisa que decidiu cada item e cada exclusão: `docs/pesquisa-otimizacoes.md` 
   2560 × 1440, ray march de 96 passos, 4 camadas por quadro. Parte do processador: 12 000 chamadas de desenho por
   quadro, cada uma com o próprio bloco de uniform e uma simulação. Dois quadros em voo. Pontos = 10 × média
   geométrica dos FPS das duas partes. A janela roda ele como processo filho (`CREATE_NO_WINDOW`) e lê `progress`,
-  `result` e `error` da saída.
+  `result` e `error` da saída. Ele pede ao Windows para não ser desacelerado (`ProcessPowerThrottling` e
+  `ThreadPowerThrottling`): sem janela e fora da frente, num Core Ultra ele ia para os núcleos E e a parte do
+  processador caía a cada rodada. Margem da comparação: nunca menos de 7% (`measure::RUN_TO_RUN_FLOOR`), porque três
+  execuções sem nada mudar deram 1732, 1812 e 1842 pontos. Medido em 11/12/2026 num PC de teste: a parte da placa
+  fica em 99% de uso o tempo todo.
 - `icon/icon.svg` → `tools/make_icon.py` (pelo Edge) → `icon.ico` e `icon.png`.
 - `tools/build.ps1` (pacote da release + SHA-256), `tools/install.ps1` (instala, atalho), `tools/publicar-versao.ps1`
   (release no GitHub: **decisão do dono**, agente não roda; `-SoGerar <pasta>` só gera o zip do último commit, para
@@ -81,5 +85,5 @@ local) e `AFINADOR_DOWNLOAD_DIR`.
 
 ## Versão
 
-`1.0.0`. Mora no `Cargo.toml` da raiz (`[workspace.package]`, que vai para os metadados dos dois exes pelo `build.rs`)
+`1.0.1`. Mora no `Cargo.toml` da raiz (`[workspace.package]`, que vai para os metadados dos dois exes pelo `build.rs`)
 e no topo do `CHANGELOG.md`.

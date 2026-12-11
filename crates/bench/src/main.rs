@@ -45,7 +45,40 @@ fn say(s: &str) {
     let _ = o.flush();
 }
 
+/// A process with no window that is not in front is "background work" to Windows: on a CPU with P and E cores
+/// (Core Ultra, Core 12th gen and later) it gets EcoQoS and drifts to the E cores, so the CPU part fell round after
+/// round (measured: 200, 177, 128 fps). A game in front never gets that; asking Windows not to slow this process
+/// down measures what a game would get. Process and main thread both, since the thread setting wins for the thread.
+fn full_speed() {
+    use windows::Win32::System::Threading::*;
+    unsafe {
+        let p = PROCESS_POWER_THROTTLING_STATE {
+            Version: PROCESS_POWER_THROTTLING_CURRENT_VERSION,
+            ControlMask: PROCESS_POWER_THROTTLING_EXECUTION_SPEED,
+            StateMask: 0,
+        };
+        let _ = SetProcessInformation(
+            GetCurrentProcess(),
+            ProcessPowerThrottling,
+            &p as *const _ as *const core::ffi::c_void,
+            std::mem::size_of::<PROCESS_POWER_THROTTLING_STATE>() as u32,
+        );
+        let t = THREAD_POWER_THROTTLING_STATE {
+            Version: THREAD_POWER_THROTTLING_CURRENT_VERSION,
+            ControlMask: THREAD_POWER_THROTTLING_EXECUTION_SPEED,
+            StateMask: 0,
+        };
+        let _ = SetThreadInformation(
+            GetCurrentThread(),
+            ThreadPowerThrottling,
+            &t as *const _ as *const core::ffi::c_void,
+            std::mem::size_of::<THREAD_POWER_THROTTLING_STATE>() as u32,
+        );
+    }
+}
+
 fn main() {
+    full_speed();
     let args: Vec<String> = std::env::args().skip(1).collect();
     let has = |f: &str| args.iter().any(|a| a == f);
     let val = |f: &str| args.iter().position(|a| a == f).and_then(|i| args.get(i + 1)).cloned();

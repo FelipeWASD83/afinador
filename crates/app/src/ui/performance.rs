@@ -154,8 +154,8 @@ pub fn page(app: &mut App, ui: &mut Ui) {
     }
     h1(ui, app.t("Desempenho", "Performance"));
     sub(ui, app.t(
-        "Um teste próprio em Vulkan, desenhado fora da tela: uma parte presa na placa de vídeo, outra presa no processador. Meça antes de otimizar e de novo depois: diferença menor que a margem de ruído aparece como \"sem diferença mensurável\".",
-        "An own Vulkan test, drawn off screen: one part limited by the graphics card, the other by the processor. Measure before optimizing and again after: a difference smaller than the noise margin shows as \"no measurable difference\".",
+        "Um teste próprio em Vulkan, desenhado fora da tela: uma parte presa na placa de vídeo, outra presa no processador. Meça antes de otimizar e de novo depois: diferença menor que a margem de ruído (nunca menos de 7%, o quanto o teste varia de uma vez para outra sem nada mudar) aparece como \"sem diferença mensurável\".",
+        "An own Vulkan test, drawn off screen: one part limited by the graphics card, the other by the processor. Measure before optimizing and again after: a difference smaller than the noise margin (never under 7%, how much the test moves from one run to the next with nothing changed) shows as \"no measurable difference\".",
     ));
     ui.add_space(16.0);
     let wide = ui.available_width() > 1700.0;
@@ -214,7 +214,7 @@ fn bench_card(app: &mut App, ui: &mut Ui) {
         ui.horizontal(|ui| {
             ui.vertical(|ui| {
                 ui.label(RichText::new(num(last.score, 0, en)).font(FontId::new(44.0, theme::brand())));
-                small(ui, &format!("{} · {} ±{}%", app.t("pontos", "points"), date(last.at, en), num(last.noise_pct, 1, en)), INK3);
+                small(ui, &format!("{} · {} · {} ±{}%", app.t("pontos", "points"), date(last.at, en), app.t("rodadas", "rounds"), num(last.noise_pct, 1, en)), INK3);
             });
             ui.add_space(30.0);
             let stat = |ui: &mut Ui, title: &str, p: &measure::Phase| {
@@ -253,7 +253,7 @@ fn bench_card(app: &mut App, ui: &mut Ui) {
                         if p >= 0.0 { "+" } else { "" },
                         num(p, 1, en),
                         app.t("ruído", "noise"),
-                        num(base.noise_pct.max(last.noise_pct), 1, en)
+                        num(measure::margin(&base, &last), 1, en)
                     ),
                     INK2,
                 ),
@@ -272,7 +272,7 @@ fn bench_card(app: &mut App, ui: &mut Ui) {
                 ui.horizontal(|ui| {
                     ui.label(RichText::new(date(r.at, en)).size(13.0).color(INK2));
                     ui.label(RichText::new(num(r.score, 0, en)).font(FontId::new(14.0, theme::bold())));
-                    small(ui, &format!("GPU {} · CPU {} FPS · ±{}%", num(r.gpu.avg_fps, 0, en), num(r.cpu.avg_fps, 0, en), num(r.noise_pct, 1, en)), INK3);
+                    small(ui, &format!("GPU {} · CPU {} FPS · {} ±{}%", num(r.gpu.avg_fps, 0, en), num(r.cpu.avg_fps, 0, en), app.t("rodadas", "rounds"), num(r.noise_pct, 1, en)), INK3);
                     if ui.add(egui::Label::new(icon(ic::CLOSE, 11.0, INK3)).sense(egui::Sense::click())).on_hover_text(app.t("Apagar esta medição", "Delete this measurement")).clicked() {
                         remove = Some(r.at);
                     }

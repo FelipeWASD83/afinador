@@ -70,12 +70,23 @@ pub enum Verdict {
     Same(f64),
 }
 
+/// The smallest margin a comparison uses. The spread of three rounds in a row underestimates how much a whole run
+/// moves from one run to the next: on a Core Ultra desktop with nothing changed, three runs a few minutes
+/// apart scored 1732, 1812 and 1842 (up to 6.3% apart) while each had a spread of 1 to 3.5% (11/12/2026). Below this,
+/// a difference is not called a gain.
+pub const RUN_TO_RUN_FLOOR: f64 = 7.0;
+
+/// The margin a comparison between these two runs uses.
+pub fn margin(before: &Run, after: &Run) -> f64 {
+    before.noise_pct.max(after.noise_pct).max(RUN_TO_RUN_FLOOR)
+}
+
 pub fn compare(before: &Run, after: &Run) -> Verdict {
     if before.score <= 0.0 {
         return Verdict::Same(0.0);
     }
     let pct = (after.score - before.score) / before.score * 100.0;
-    let noise = before.noise_pct.max(after.noise_pct);
+    let noise = margin(before, after);
     if pct.abs() <= noise {
         Verdict::Same(pct)
     } else if pct > 0.0 {
@@ -191,8 +202,12 @@ mod tests {
     #[test]
     fn verdicts() {
         assert!(matches!(compare(&run(1000.0, 2.0), &run(1015.0, 1.0)), Verdict::Same(_)));
-        assert!(matches!(compare(&run(1000.0, 2.0), &run(1050.0, 1.0)), Verdict::Better(p) if (p - 5.0).abs() < 1e-9));
+        // the 4.6% and 6.3% seen between runs with nothing changed are not gains
+        assert!(matches!(compare(&run(1732.0, 2.9), &run(1812.5, 3.5)), Verdict::Same(_)));
+        assert!(matches!(compare(&run(1732.0, 2.9), &run(1842.0, 1.2)), Verdict::Same(_)));
+        assert!(matches!(compare(&run(1000.0, 2.0), &run(1080.0, 1.0)), Verdict::Better(p) if (p - 8.0).abs() < 1e-9));
         assert!(matches!(compare(&run(1000.0, 1.0), &run(900.0, 1.0)), Verdict::Worse(_)));
+        assert!(matches!(compare(&run(1000.0, 9.0), &run(1080.0, 1.0)), Verdict::Same(_)));
     }
 
     #[test]

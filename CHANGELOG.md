@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1 (11/12/2026)
+
+**Corrigido**
+- Teste de desempenho em processador com núcleos de desempenho e de eficiência (Core Ultra, Core de 12ª geração em
+  diante): sem janela, o Windows tratava o teste como trabalho de fundo e ia empurrando ele para os núcleos lentos, e a
+  parte do processador caía a cada rodada (200, 177, 128 fps). Agora ele roda na velocidade de um jogo na frente.
+- A comparação antes e depois nunca usa margem menor que 7%, a variação medida entre execuções sem nada mudar. Antes,
+  duas medições iguais podiam aparecer como "melhor 4,6%".
+
 ## 1.0.0 (11/12/2026)
 
 **Novo**

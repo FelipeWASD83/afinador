@@ -17,5 +17,6 @@ afinador_core = { path = "../core" }
 wgpu = { version = "30", default-features = false, features = ["vulkan", "wgsl", "std"] }
 pollster = "1"
 bytemuck = { version = "1", features = ["derive"] }
+windows = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
