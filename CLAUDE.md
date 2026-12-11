@@ -21,6 +21,9 @@ Pesquisa que decidiu cada item e cada exclusão: `docs/pesquisa-otimizacoes.md` 
 - **Chamar as APIs do Windows direto**, sem script PowerShell por baixo (o `install.ps1` é instalador, não conta).
 - "Otimizar tudo" nunca mexe na lista de segundo plano. O que é do Windows não se desliga; antivírus só ganha aviso.
 - Desktop Glow: o app só entra lá **depois que o dono aprovar** o app.
+- **Repositório público** (MIT, `FelipeWASD83/afinador`, desde 11/12/2026): nada pessoal entra (hardware, monitores,
+  caminhos com usuário, antivírus, outros projetos). O que foi lido no PC do dono durante a pesquisa fica em
+  `docs/pesquisa-completa.local.md`, fora do git (`*.local.md`); a versão pública é `docs/pesquisa-otimizacoes.md`.
 
 ## Estrutura
 
