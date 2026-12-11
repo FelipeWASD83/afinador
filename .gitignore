@@ -1,0 +1,5 @@
+target/
+dist/
+build/
+*.tmp
+*.local.md
