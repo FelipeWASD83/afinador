@@ -20,7 +20,9 @@ Pesquisa que decidiu cada item e cada exclusão: `docs/pesquisa-otimizacoes.md` 
   (briga com proteções e controles que usam esses lugares). Placebo não entra.
 - **Chamar as APIs do Windows direto**, sem script PowerShell por baixo (o `install.ps1` é instalador, não conta).
 - "Otimizar tudo" nunca mexe na lista de segundo plano. O que é do Windows não se desliga; antivírus só ganha aviso.
-- Desktop Glow: o app só entra lá **depois que o dono aprovar** o app.
+- Desktop Glow: o app entra lá desde a 1.7.0 dele (11/12/2026): zip de release pelo `tools/publicar-versao.ps1
+  -SoGerar`, instalado em `Programs\Afinador\<versão>` como o `install.ps1`. Mudar a pasta, o nome do atalho ou o
+  nome da tarefa de medir a RAM no logon quebra o instalador de lá.
 - **Repositório público** (MIT, `FelipeWASD83/afinador`, desde 11/12/2026): nada pessoal entra (hardware, monitores,
   caminhos com usuário, antivírus, outros projetos). O que foi lido no PC do dono durante a pesquisa fica em
   `docs/pesquisa-completa.local.md`, fora do git (`*.local.md`); a versão pública é `docs/pesquisa-otimizacoes.md`.
