@@ -12,7 +12,7 @@
 use crate::settings::Settings;
 use afinador_core::job::{self, Job, Op};
 use afinador_core::model::{Category, State};
-use afinador_core::{catalog, custom, diag, engine, restore, startup};
+use afinador_core::{catalog, custom, diag, engine, restore, startup, summary};
 
 /// println! that does not panic when the reader closed the pipe (`afinador --check | more`).
 macro_rules! say {
@@ -169,6 +169,7 @@ pub fn state_label(s: &State, en: bool) -> &'static str {
 fn check(en: bool, json: bool) -> i32 {
     let items = catalog::all();
     let mut rows = Vec::new();
+    let mut recommended = Vec::new();
     for c in Category::ALL {
         if !json {
             say!("\n{}", cat_name(c, en));
@@ -187,8 +188,12 @@ fn check(en: bool, json: bool) -> i32 {
                 };
                 say!("  {:<14} {}{}{}", state_label(&s, en), i.text(en).name, if i.recommended { " *" } else { "" }, note);
             }
+            if i.recommended {
+                recommended.push(s);
+            }
         }
     }
+    summary::save(recommended.iter());
     if json {
         say!("{}", serde_json::to_string_pretty(&rows).unwrap_or_default());
     } else {

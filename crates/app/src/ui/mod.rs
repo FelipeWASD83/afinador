@@ -17,7 +17,7 @@ use afinador_core::diag::Diag;
 use afinador_core::job::{self, Job, JobResult, Op};
 use afinador_core::model::{Item, Restart, State, Txt};
 use afinador_core::startup::Inventory;
-use afinador_core::{catalog, engine, restore, startup};
+use afinador_core::{catalog, engine, restore, startup, summary};
 use egui::{Color32, CornerRadius, FontId, Margin, RichText};
 use std::collections::{HashMap, HashSet};
 use std::sync::mpsc::{channel, Receiver, Sender};
@@ -322,6 +322,7 @@ impl App {
                 }
                 Msg::ChecksDone => {
                     self.checking = false;
+                    summary::save(self.items.iter().filter(|i| i.recommended).filter_map(|i| self.states.get(i.id.as_ref())));
                     if !self.first_check_done {
                         self.first_check_done = true;
                         // "Optimize all" starts with the recommended items that are not applied yet

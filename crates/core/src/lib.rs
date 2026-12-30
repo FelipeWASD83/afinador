@@ -20,3 +20,4 @@ pub mod lnk;
 pub mod closewin;
 pub mod job;
 pub mod measure;
+pub mod summary;

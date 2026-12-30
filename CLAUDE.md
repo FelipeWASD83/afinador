@@ -44,6 +44,8 @@ Pesquisa que decidiu cada item e cada exclusão: `docs/pesquisa-otimizacoes.md` 
     json e passa a `afinador.exe --worker <job.json>` aberto com "runas"; o resultado volta em `<job>.result.json`.
   - `diag.rs`: diagnóstico só leitura. `measure.rs`: histórico do benchmark (`bench.json`), comparação com margem de
     ruído e a medição de RAM no próximo início (`bootram.json`, tarefa `Measure boot RAM` de uma vez).
+  - `summary.rs`: `summary.json` com quantos recomendados estão feitos e quantos faltam, gravado depois de cada
+    verificação. Quem lê é o Leme; o formato está em `leme/docs/contrato-dos-apps.md`, e muda dos dois lados junto.
   - `paths.rs`: dados em `%USERPROFILE%\.afinador`; `AFINADOR_HOME` muda, para teste.
 - `crates/app` (`afinador.exe`): `main.rs` roda a linha de comando (`cli.rs`) ou a janela (`ui/`). `ui/mod.rs` (App,
   diálogos, fila de mensagens das threads), uma página por arquivo (`items`, `background`, `diagnostics`,

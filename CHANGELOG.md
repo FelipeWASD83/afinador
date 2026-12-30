@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (29/12/2026)
+
+**Novo**
+- O Leme, a central de controle, mostra quantos recomendados já estão feitos e quantos faltam, com o que o Afinador viu
+  na última verificação. Ele só lê esse resumo e abre o Afinador: aplicar continua sendo só daqui.
+
 ## 1.0.1 (11/12/2026)
 
 **Corrigido**
